@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `e1174570b43bf60d23af7071c23da7b91f076164`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `f5038adfe9b02ff8bb1da3bed9e3fc6897e78248`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为多部分邮件模板合成器，构建带 From/To/Subject 与 multipart/alternative (text/plain + text/html) 的规范 MIME 邮件，严格阻断邮件头 CRLF 注入。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为覆盖合法发件人/收件人/主题、头部换行注入、缺失 @ 地址与空正文共 32 组样本。
-- 契约文件 SHA-256 为 `5620f11bd0d2549a93b496a052eb1d834fd9b58724c8e7b12d8a719a652933cc`。
+- 契约文件 SHA-256 为 `b88fdf669fcd9279e226b56a614af8891aff254ea0bcdcdbf16d1412837d2130`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if core::has_crlf(from_addr) || core::has_crlf(to_addr) || core::has_crlf(subject) {` 改为 `if core::has_crlf(from_addr) && core::has_crlf(to_addr) {` 后，第 14 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if template_mail_core::has_crlf(from_addr) || template_mail_core::has_crlf(to_addr) || template_mail_core::has_crlf(subject) {` 改为 `if template_mail_core::has_crlf(from_addr) && template_mail_core::has_crlf(to_addr) {` 后，第 14 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
