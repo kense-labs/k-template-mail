@@ -1,0 +1,8 @@
+{
+  "scope": "多部分邮件模板合成器，构建带 From/To/Subject 与 multipart/alternative (text/plain + text/html) 的规范 MIME 邮件，严格阻断邮件头 CRLF 注入。",
+  "domain": "覆盖合法发件人/收件人/主题、头部换行注入、缺失 @ 地址与空正文共 32 组样本。",
+  "mutant": [
+    "if core::has_crlf(from_addr) || core::has_crlf(to_addr) || core::has_crlf(subject) {",
+    "if core::has_crlf(from_addr) && core::has_crlf(to_addr) {"
+  ]
+}
