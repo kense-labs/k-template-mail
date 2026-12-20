@@ -1,7 +1,7 @@
 namespace template_mail;
 
 import std;
-import .internal.core;
+import .internal.template_mail_core;
 
 struct ComposedMail {
     mime:  u8[..511] = "",
@@ -18,10 +18,10 @@ fn mail_diagnostic(rc: i64) -> const u8[:] {
 
 fn compose_mail(from_addr: const u8[:], to_addr: const u8[:], subject: const u8[:], text_body: const u8[:], html_body: const u8[:], out: ComposedMail&) -> i64 {
     out = ComposedMail { .. };
-    if core::has_crlf(from_addr) || core::has_crlf(to_addr) || core::has_crlf(subject) {
+    if template_mail_core::has_crlf(from_addr) || template_mail_core::has_crlf(to_addr) || template_mail_core::has_crlf(subject) {
         return 1;
     }
-    if !core::valid_addr(from_addr) || !core::valid_addr(to_addr) {
+    if !template_mail_core::valid_addr(from_addr) || !template_mail_core::valid_addr(to_addr) {
         return 2;
     }
     if subject.len == 0 || text_body.len == 0 {

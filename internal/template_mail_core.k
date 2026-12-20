@@ -1,4 +1,4 @@
-namespace core;
+namespace template_mail_core;
 
 import std;
 
