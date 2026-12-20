@@ -9,5 +9,15 @@ fn main() {
     // CRLF header injection blocked
     let rc_inj = template_mail::compose_mail("a@k.dev", "b@k.dev", "Hi\r\nBcc: evil@x", "Hello", "", m);
     assert(rc_inj == 1 && template_mail::mail_diagnostic(rc_inj) == "header_injection_blocked" && m.parts == 0);
+
+    // Invalid address, empty subject/body, oversized message & diagnostics
+    assert(template_mail::compose_mail("bad", "b@k.dev", "Sub", "Body", "", m) == 2);
+    assert(template_mail::compose_mail("a@k.dev", "b@k.dev", "", "Body", "", m) == 3);
+    var big: u8[>..] = [];
+    for i in 450 { big.push(97); }
+    assert(template_mail::compose_mail("a@k.dev", "b@k.dev", "Sub", big[..], "", m) == 4);
+    assert(template_mail::mail_diagnostic(2) == "invalid_address");
+    assert(template_mail::mail_diagnostic(3) == "empty_subject_or_body");
+    assert(template_mail::mail_diagnostic(4) == "message_too_large");
     print("E2E OK");
 }
