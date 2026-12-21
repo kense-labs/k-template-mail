@@ -2,6 +2,14 @@
 
 All notable changes to `k-template-mail` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `is_valid_address`, `has_header_injection`, `compose_plain_mail`, and `compose_mail_with_reply_to`.
+
+### Changed
+- Computed total MIME length upfront and wrote directly into `out.mime` (`u8[..511]`) without intermediate heap allocation.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

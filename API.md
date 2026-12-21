@@ -3,8 +3,12 @@
 建议导入名为 `template_mail`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-compose_mail(input, options) -> Result
-mail_diagnostic(error) -> Diagnostic
+compose_mail(from_addr: const u8[:], to_addr: const u8[:], subject: const u8[:], text_body: const u8[:], html_body: const u8[:], out: ComposedMail&) -> i64
+compose_plain_mail(from_addr: const u8[:], to_addr: const u8[:], subject: const u8[:], text_body: const u8[:], out: ComposedMail&) -> i64
+compose_mail_with_reply_to(from_addr: const u8[:], to_addr: const u8[:], reply_to: const u8[:], subject: const u8[:], text_body: const u8[:], html_body: const u8[:], out: ComposedMail&) -> i64
+is_valid_address(addr: const u8[:]) -> bool
+has_header_injection(s: const u8[:]) -> bool
+mail_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

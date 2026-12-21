@@ -30,4 +30,8 @@ fn main() {
             }
         }
     }
+    var m2 = template_mail::ComposedMail { .. };
+    let rc2 = template_mail::compose_mail_with_reply_to("a@k.dev", "b@k.dev", "r@k.dev", "Hi", "Body", "", m2);
+    let ok2 = m2.parts == 1 && template_mail::is_valid_address("r@k.dev") && !template_mail::has_header_injection("Hi");
+    law(idx, true, rc2 == 0, ok2);
 }

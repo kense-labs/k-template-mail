@@ -19,5 +19,13 @@ fn main() {
     assert(template_mail::mail_diagnostic(2) == "invalid_address");
     assert(template_mail::mail_diagnostic(3) == "empty_subject_or_body");
     assert(template_mail::mail_diagnostic(4) == "message_too_large");
+
+    // New helpers: is_valid_address, has_header_injection, compose_plain_mail, compose_mail_with_reply_to
+    assert(template_mail::is_valid_address("u@k.dev") && !template_mail::is_valid_address("bad"));
+    assert(template_mail::has_header_injection("a\r\nb") && !template_mail::has_header_injection("clean"));
+    assert(template_mail::compose_plain_mail("a@k.dev", "b@k.dev", "Hi", "Text", m) == 0 && m.parts == 1);
+    assert(template_mail::compose_mail_with_reply_to("a@k.dev", "b@k.dev", "r@k.dev", "Hi", "Text", "<b>Hi</b>", m) == 0);
+    assert(m.parts == 2 && find(m.mime[..], "Reply-To: r@k.dev") > 0);
+    assert(template_mail::compose_mail_with_reply_to("a@k.dev", "b@k.dev", "bad", "Hi", "Text", "", m) == 2);
     print("E2E OK");
 }

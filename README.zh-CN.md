@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-多部分邮件模板合成器，构建带 From/To/Subject 与 multipart/alternative (text/plain + text/html) 的规范 MIME 邮件，严格阻断邮件头 CRLF 注入。
+多部分 MIME 邮件模板合成器（`compose_mail`、`compose_plain_mail`、`compose_mail_with_reply_to`），支持 From/To/Reply-To/Subject 头与 `multipart/alternative` 文本/HTML 分段，提供 `is_valid_address`、`has_header_injection` 并严格阻断邮件头 CRLF 注入。
 
 ## 架构设计
 
