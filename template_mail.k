@@ -8,7 +8,7 @@ struct ComposedMail {
     parts: i64       = 0,
 }
 
-fn mail_diagnostic(rc: i64) -> const u8[:] {
+inline fn mail_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "header_injection_blocked"; }
     if rc == 2 { return "invalid_address"; }
@@ -16,7 +16,7 @@ fn mail_diagnostic(rc: i64) -> const u8[:] {
     return "message_too_large";
 }
 
-fn compose_mail(from_addr: const u8[:], to_addr: const u8[:], subject: const u8[:], text_body: const u8[:], html_body: const u8[:], out: ComposedMail&) -> i64 {
+inline fn compose_mail(from_addr: const u8[:], to_addr: const u8[:], subject: const u8[:], text_body: const u8[:], html_body: const u8[:], out: ComposedMail&) -> i64 {
     out = ComposedMail { .. };
     if template_mail_core::has_crlf(from_addr) || template_mail_core::has_crlf(to_addr) || template_mail_core::has_crlf(subject) {
         return 1;
