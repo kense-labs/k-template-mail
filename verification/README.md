@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `7f5135e985a5017eb5c2c0de5dfae9ec09fca9f7`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `21aa56593436c1ebf6d5c7f5dbb20d4bbe224315`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为多部分邮件模板合成器，构建带 From/To/Subject 与 multipart/alternative (text/plain + text/html) 的规范 MIME 邮件，严格阻断邮件头 CRLF 注入。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为覆盖合法发件人/收件人/主题、头部换行注入、缺失 @ 地址与空正文共 32 组样本。
